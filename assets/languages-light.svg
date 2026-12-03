@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="124" viewBox="0 0 840 124" role="img" aria-label="Languages: TypeScript 69.3%, Vue 8.9%, JavaScript 7.6%, CSS 4.2%, HTML 4.1%, Python 2.5%, Other 3.3%">
+<title>Languages: TypeScript 69.3%, Vue 8.9%, JavaScript 7.6%, CSS 4.2%, HTML 4.1%, Python 2.5%, Other 3.3%</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#656d76;letter-spacing:.08em}
+.muted{fill:#656d76}
+path,ellipse{fill:#ffffff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.nf{fill:none}.lo{stroke:#e0e0e4}.mid{stroke:#c3c3c9}.edge{stroke:#a4a4ac}.hi{stroke:#1f2328}
+.dash{fill:none;stroke:#c3c3c9;stroke-dasharray:1 3}
+.rule{stroke:#e0e0e4;fill:none}
+.dot{stroke:none;fill:#1f2328}.dot.m{fill:#a4a4ac}
+.up{animation:up .9s cubic-bezier(.32,.72,0,1) both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade{animation:fade 1.2s cubic-bezier(.32,.72,0,1) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.still{display:none}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s cubic-bezier(.32,.72,0,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}.still{display:inline}}
+</style>
+
+<text class="mono" x="0" y="20" font-size="11">LANGUAGES · PUBLIC REPOSITORIES</text>
+<text class="mono" x="840" y="20" font-size="11" text-anchor="end">BY SIZE OF CODE</text>
+<path class="rule" d="M0 34H840"/>
+<rect x="0" y="56" width="579.9" height="6" rx="1.5" fill="#1f2328" class="grow" style="animation-delay:0.15s"/><rect x="581.9" y="56" width="72.8" height="6" rx="1.5" fill="#a4a4ac" class="grow" style="animation-delay:0.25s"/><rect x="656.8" y="56" width="62.2" height="6" rx="1.5" fill="#c3c3c9" class="grow" style="animation-delay:0.35s"/><rect x="721" y="56" width="33.5" height="6" rx="1.5" fill="#e0e0e4" class="grow" style="animation-delay:0.45000000000000007s"/><rect x="756.5" y="56" width="32.1" height="6" rx="1.5" fill="#e0e0e4" class="grow" style="animation-delay:0.55s"/><rect x="790.6" y="56" width="19.4" height="6" rx="1.5" fill="#e0e0e4" class="grow" style="animation-delay:0.65s"/><rect x="812" y="56" width="26" height="6" rx="1.5" fill="#e0e0e4" class="grow" style="animation-delay:0.7500000000000001s"/>
+<g class="up" style="animation-delay:0.3s">
+  <circle cx="4" cy="91" r="3.5" fill="#3178c6"/>
+  <text x="14" y="96" font-size="13">TypeScript</text>
+  <text class="mono" x="14" y="114" font-size="11">69.3%</text>
+</g>
+<g class="up" style="animation-delay:0.37s">
+  <circle cx="124" cy="91" r="3.5" fill="#41b883"/>
+  <text x="134" y="96" font-size="13">Vue</text>
+  <text class="mono" x="134" y="114" font-size="11">8.9%</text>
+</g>
+<g class="up" style="animation-delay:0.44s">
+  <circle cx="244" cy="91" r="3.5" fill="#f1e05a"/>
+  <text x="254" y="96" font-size="13">JavaScript</text>
+  <text class="mono" x="254" y="114" font-size="11">7.6%</text>
+</g>
+<g class="up" style="animation-delay:0.51s">
+  <circle cx="364" cy="91" r="3.5" fill="#663399"/>
+  <text x="374" y="96" font-size="13">CSS</text>
+  <text class="mono" x="374" y="114" font-size="11">4.2%</text>
+</g>
+<g class="up" style="animation-delay:0.5800000000000001s">
+  <circle cx="484" cy="91" r="3.5" fill="#e34c26"/>
+  <text x="494" y="96" font-size="13">HTML</text>
+  <text class="mono" x="494" y="114" font-size="11">4.1%</text>
+</g>
+<g class="up" style="animation-delay:0.65s">
+  <circle cx="604" cy="91" r="3.5" fill="#3572A5"/>
+  <text x="614" y="96" font-size="13">Python</text>
+  <text class="mono" x="614" y="114" font-size="11">2.5%</text>
+</g>
+<g class="up" style="animation-delay:0.72s">
+  <circle cx="724" cy="91" r="3.5" fill="#a4a4ac"/>
+  <text x="734" y="96" font-size="13">Other</text>
+  <text class="mono" x="734" y="114" font-size="11">3.3%</text>
+</g>
+</svg>
