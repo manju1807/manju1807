@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="308" viewBox="0 0 420 308" role="img" aria-label="GitHub stats: 239 contributions · 1y, 1,308 since 2021, 104 pull requests, 57 stars earned, 53 public repos">
+<title>GitHub stats: 239 contributions · 1y, 1,308 since 2021, 104 pull requests, 57 stars earned, 53 public repos</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#9198a1;letter-spacing:.08em}
+.muted{fill:#9198a1}
+path,ellipse{fill:#0d1117;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.nf{fill:none}.lo{stroke:#29292d}.mid{stroke:#3e3e44}.edge{stroke:#5b5d64}.hi{stroke:#d0d6e0}
+.dash{fill:none;stroke:#3e3e44;stroke-dasharray:1 3}
+.rule{stroke:#29292d;fill:none}
+.dot{stroke:none;fill:#d0d6e0}.dot.m{fill:#5b5d64}
+.acc{stroke:#5fd0d6}.accf{fill:#5fd0d6}text.accf{fill:#5fd0d6}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.32,.72,0,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.up{animation:up .9s cubic-bezier(.32,.72,0,1) both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade{animation:fade 1.2s cubic-bezier(.32,.72,0,1) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.still{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}.still{display:inline}}
+</style>
+
+<text class="mono" x="0" y="20" font-size="11">GITHUB</text>
+<text class="mono" x="420" y="20" font-size="11" text-anchor="end">UPDATED 3 DEC 2026</text>
+<path class="rule" d="M0 34H420"/>
+<g class="up" style="animation-delay:0.1s">
+  <path class="acc nf" d="M0 52H16" style="stroke-width:2"/>
+  <text x="0" y="92" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">239</text>
+  <text class="mono" x="0" y="118" font-size="11">CONTRIBUTIONS · 1Y</text>
+</g>
+<g class="up" style="animation-delay:0.18s">
+  <path class="acc nf" d="M232 52H248" style="stroke-width:2"/>
+  <text x="232" y="92" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">1,308</text>
+  <text class="mono" x="232" y="118" font-size="11">SINCE 2021</text>
+</g><path class="rule" d="M210 60V124"/>
+<g class="up" style="animation-delay:0.26s">
+  <path class="acc nf" d="M0 136H16" style="stroke-width:2"/>
+  <text x="0" y="176" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">104</text>
+  <text class="mono" x="0" y="202" font-size="11">PULL REQUESTS</text>
+</g>
+<g class="up" style="animation-delay:0.33999999999999997s">
+  <path class="acc nf" d="M232 136H248" style="stroke-width:2"/>
+  <text x="232" y="176" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">57</text>
+  <text class="mono" x="232" y="202" font-size="11">STARS EARNED</text>
+</g><path class="rule" d="M210 144V208"/>
+<g class="up" style="animation-delay:0.42000000000000004s">
+  <path class="acc nf" d="M0 220H16" style="stroke-width:2"/>
+  <text x="0" y="260" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">53</text>
+  <text class="mono" x="0" y="286" font-size="11">PUBLIC REPOS</text>
+</g>
+</svg>

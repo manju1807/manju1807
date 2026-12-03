@@ -14,6 +14,8 @@ const TOKEN = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || process.e
 
 const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif`;
 const MONO = `ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace`;
+// Phones get their own layout of each card, 420 wide, which a phone shows near its real size.
+const W_NARROW = 420;
 
 // The Hairline palette, with the plate set to GitHub's own background so plates hide what is behind them.
 // Each card takes one accent, as each figure does on the portfolio, from the portfolio's own palette.
@@ -145,7 +147,7 @@ ${body}
 
 // ── The header: Hairline's "stack" figure, breathing ─────────────────────────────
 
-function header(t) {
+function header(t, narrow = false) {
   // The figure's own constants, from the portfolio's stack.js.
   const W = 132, D = 96, T = 5, TU = 3, DR = 14, DH = 15, LEAD = 8, GHI = 54;
   const DRUMS = [30, 66, 102];
@@ -221,17 +223,25 @@ function header(t) {
 <path class="dash" d="${drops(za0 + T, zu0)}">${anim("d", KEYS.map((k) => { const [za, zu] = zs(k[1]); return drops(za + T, zu); }))}</path>
 <g transform="translate(0 ${dy(zu0)})">${move(KEYS.map((k) => `0 ${dy(zs(k[1])[1])}`))}${ui}</g>`;
 
+  const words = (x, y) => `<g transform="translate(${x} ${y})">
+  <text class="mono up" x="0" y="0" font-size="12" style="animation-delay:.1s">SDE II · NEEVCLOUD · BENGALURU</text>
+  <text class="up" x="-2" y="50" font-size="46" font-weight="600" letter-spacing="-1" style="animation-delay:.2s">Manjunath R</text>
+  <path class="rule fade" d="M0 72H${narrow ? 372 : 300}" style="animation-delay:.5s"/>
+  <path class="acc draw nf" pathLength="1" d="M0 72H64" style="stroke-width:2;animation-delay:.6s"/>
+  <text class="up" x="0" y="102" font-size="18" style="animation-delay:.35s">Frontend and full-stack engineer.</text>
+  <text class="up muted" x="0" y="128" font-size="16" style="animation-delay:.45s">I build fast, accessible web apps.</text>
+</g>`;
+  const title = "Manjunath R, frontend and full-stack engineer";
+  // Narrow: the words, then the figure under them.
+  if (narrow) {
+    const body = `${words(24, 40)}
+<g class="fade" style="animation-delay:.2s"><g transform="translate(${210 - 200 * 0.72} ${292 - 166 * 0.72}) scale(.72)">${figure}</g></g>`;
+    return svg(W_NARROW, 400, title, t, "", body, acc);
+  }
   const body = `
 <g class="fade" style="animation-delay:.2s"><g transform="translate(468 -14) scale(.84)">${figure}</g></g>
-<g transform="translate(24 0)">
-  <text class="mono up" x="0" y="78" font-size="12" style="animation-delay:.1s">SDE II · NEEVCLOUD · BENGALURU</text>
-  <text class="up" x="-2" y="128" font-size="46" font-weight="600" letter-spacing="-1" style="animation-delay:.2s">Manjunath R</text>
-  <path class="rule fade" d="M0 150H300" style="animation-delay:.5s"/>
-  <path class="acc draw nf" pathLength="1" d="M0 150H64" style="stroke-width:2;animation-delay:.6s"/>
-  <text class="up" x="0" y="180" font-size="18" style="animation-delay:.35s">Frontend and full-stack engineer.</text>
-  <text class="up muted" x="0" y="206" font-size="16" style="animation-delay:.45s">I build fast, accessible web apps.</text>
-</g>`;
-  return svg(840, 250, "Manjunath R, frontend and full-stack engineer", t, "", body, acc);
+${words(24, 78)}`;
+  return svg(840, 250, title, t, "", body, acc);
 }
 
 // ── GitHub data ───────────────────────────────────────────────────────────────────
@@ -329,7 +339,7 @@ async function load() {
 
 // ── Stats ─────────────────────────────────────────────────────────────────────────
 
-function stats(t, d, built) {
+function stats(t, d, built, narrow = false) {
   const items = [
     [fmt(d.year), "contributions · 1y"],
     [fmt(d.allTime), `since ${d.since}`],
@@ -337,29 +347,33 @@ function stats(t, d, built) {
     [fmt(d.stars), "stars earned"],
     [fmt(d.repos), "public repos"],
   ];
-  const w = 840 / items.length;
+  // Wide: one row of five. Narrow: two columns, three rows.
+  const W = narrow ? W_NARROW : 840, perRow = narrow ? 2 : items.length, w = W / perRow, rowH = 84;
   const cells = items
     .map(([n, label], i) => {
-      const x = i * w + (i ? 22 : 0);
+      const col = i % perRow, row = Math.floor(i / perRow);
+      const x = col * w + (col ? 22 : 0), y = row * rowH;
       return `<g class="up" style="animation-delay:${0.1 + i * 0.08}s">
-  <path class="acc nf" d="M${x} 52H${x + 16}" style="stroke-width:2"/>
-  <text x="${x}" y="92" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">${esc(n)}</text>
-  <text class="mono" x="${x}" y="118" font-size="11">${esc(label.toUpperCase())}</text>
-</g>${i ? `<path class="rule" d="M${r1(i * w)} 60V124"/>` : ""}`;
+  <path class="acc nf" d="M${x} ${52 + y}H${x + 16}" style="stroke-width:2"/>
+  <text x="${x}" y="${92 + y}" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">${esc(n)}</text>
+  <text class="mono" x="${x}" y="${118 + y}" font-size="11">${esc(label.toUpperCase())}</text>
+</g>${col ? `<path class="rule" d="M${r1(col * w)} ${60 + y}V${124 + y}"/>` : ""}`;
     })
     .join("\n");
+  const rows = Math.ceil(items.length / perRow);
   const body = `
 <text class="mono" x="0" y="20" font-size="11">GITHUB</text>
-<text class="mono" x="840" y="20" font-size="11" text-anchor="end">UPDATED ${esc(built.toUpperCase())}</text>
-<path class="rule" d="M0 34H840"/>
+<text class="mono" x="${W}" y="20" font-size="11" text-anchor="end">UPDATED ${esc(built.toUpperCase())}</text>
+<path class="rule" d="M0 34H${W}"/>
 ${cells}`;
-  return svg(840, 140, `GitHub stats: ${items.map(([n, l]) => `${n} ${l}`).join(", ")}`, t, "", body, t.acc.stats);
+  return svg(W, 140 + (rows - 1) * rowH, `GitHub stats: ${items.map(([n, l]) => `${n} ${l}`).join(", ")}`, t, "", body, t.acc.stats);
 }
 
 // ── The contribution calendar, as a city of Hairline plates ───────────────────────
 
-function city(t, d) {
+function city(t, d, narrow = false) {
   const CELL = 10, BOX = 7.4, MAXH = 46, acc = t.acc.city;
+  const W = narrow ? W_NARROW : 840;
   const weeks = d.weeks;
   const cols = [];
   let max = 1, busiest = null;
@@ -372,14 +386,19 @@ function city(t, d) {
   );
   const height = (n) => (n ? 3 + MAXH * Math.sqrt(n / max) : 0.6);
 
-  // A low azimuth lays the year out almost flat across the card, weeks running left to right.
-  const C = Cam(16, 0.5, 1);
+  // A low azimuth lays the year out almost flat across a wide card, weeks running left to right.
+  // A narrow card turns the year to run down the diagonal, so it can use height instead.
+  const C = narrow ? Cam(38, 0.5, 1) : Cam(16, 0.5, 1);
   const L = weeks.length * CELL, Dd = 7 * CELL;
   // Fitted to the ground and the columns as they stand (plus room for the busiest day's label).
   const box = [[0, 0, 0], [L, 0, 0], [0, Dd, 0], [L, Dd, 0], [0, Dd + 14, 0],
     ...cols.map((k) => [k.wi * CELL, k.dow * CELL, height(k.n) + (k.n === max ? 18 : 0)])];
-  C.S = Math.min(800 / bounds(C, box).w, 205 / bounds(C, box).h);
-  fit(C, box, 420, 160);
+  const H = narrow ? 300 : 205;
+  C.S = Math.min((W - 40) / bounds(C, box).w, H / bounds(C, box).h);
+  // A narrow card is as tall as the city turns out, with room for the month labels below.
+  const drawnH = bounds(C, box).h * C.S;
+  fit(C, box, W / 2, narrow ? 56 + drawnH / 2 : 160);
+  const cardH = narrow ? Math.round(56 + drawnH + 36) : 280;
   const P = proj(C), front = facing(C);
   const s = Math.sin(C.az), c = Math.cos(C.az);
   cols.sort((a, b) => (a.wi * s + a.dow * c) - (b.wi * s + b.dow * c));
@@ -407,16 +426,18 @@ function city(t, d) {
   }
 
   // Months along the front edge, at the first week each one starts.
-  let months = "", seen = "";
+  // A narrow card has room for every other month.
+  let months = "", seen = "", shown = 0;
   weeks.forEach((w, wi) => {
     const first = w.contributionDays[0].date.slice(0, 7);
     if (first === seen) return;
     const isNew = seen !== "";
     seen = first;
     if (!isNew || wi > weeks.length - 3) return;
+    if (narrow && shown++ % 2) return;
     const p = P(wi * CELL, Dd + 6, 0);
     const m = new Date(first + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-    months += `<text class="mono" x="${r1(p[0])}" y="${r1(p[1] + 12)}" font-size="10">${m.toUpperCase()}</text>`;
+    months += `<text class="mono" x="${r1(p[0])}" y="${r1(p[1] + 12)}" font-size="${narrow ? 11 : 10}">${m.toUpperCase()}</text>`;
   });
 
   let mark = "";
@@ -427,24 +448,25 @@ function city(t, d) {
     mark = `<g class="fade" style="animation-delay:${delay}s">
   <path class="dash" d="${seg([top[0], top[1] - 3], end)}"/>
   <ellipse class="accf" style="stroke:none" cx="${r1(top[0])}" cy="${r1(top[1])}" rx="2" ry="1"/>
-  <text class="mono accf" x="${r1(end[0])}" y="${r1(end[1] - 6)}" font-size="10" text-anchor="middle">${busiest.n} ON ${esc(day(busiest.date).toUpperCase())}</text>
+  <text class="mono accf" x="${r1(end[0])}" y="${r1(end[1] - 6)}" font-size="${narrow ? 11 : 10}" text-anchor="${narrow ? "end" : "middle"}">${busiest.n} ON ${esc(day(busiest.date).toUpperCase())}</text>
 </g>`;
   }
 
   const body = `
-<text class="mono" x="0" y="20" font-size="11">CONTRIBUTIONS · LAST 12 MONTHS</text>
-<text class="mono" x="840" y="20" font-size="11" text-anchor="end">${fmt(d.year)} IN THE PAST YEAR</text>
-<path class="rule" d="M0 34H840"/>
+<text class="mono" x="0" y="20" font-size="11">${narrow ? "CONTRIBUTIONS" : "CONTRIBUTIONS · LAST 12 MONTHS"}</text>
+<text class="mono" x="${W}" y="20" font-size="11" text-anchor="end">${fmt(d.year)} IN THE PAST YEAR</text>
+<path class="rule" d="M0 34H${W}"/>
 <g class="moving">${moving}</g>
 <g class="still">${still}</g>
 ${months}
 ${mark}`;
-  return svg(840, 280, `${fmt(d.year)} contributions in the last year, drawn as an isometric city of columns, one per day`, t, "", body, acc);
+  return svg(W, cardH, `${fmt(d.year)} contributions in the last year, drawn as an isometric city of columns, one per day`, t, "", body, acc);
 }
 
 // ── Languages ─────────────────────────────────────────────────────────────────────
 
-function languages(t, d) {
+function languages(t, d, narrow = false) {
+  const W = narrow ? W_NARROW : 840;
   const total = d.langs.reduce((n, l) => n + l.size, 0) || 1;
   const top = d.langs.slice(0, 6);
   const rest = total - top.reduce((n, l) => n + l.size, 0);
@@ -455,19 +477,30 @@ function languages(t, d) {
   let x = 0;
   const bar = list
     .map((l, i) => {
-      const w = (l.size / total) * 840;
+      const w = (l.size / total) * W;
       const fill = shade(i);
       const part = `<rect x="${r1(x)}" y="56" width="${r1(Math.max(w - 2, 1))}" height="6" rx="1.5" fill="${fill}" class="grow" style="animation-delay:${0.15 + i * 0.1}s"/>`;
       x += w;
       return part;
     })
     .join("");
-  // A fixed column per language, the name over its share, so no width has to be guessed.
-  const step = 840 / list.length;
+  // Wide: a fixed column per language, the name over its share, so no width has to be guessed.
+  // Narrow: two columns of rows, each share set against the column's right edge.
+  const step = W / list.length, colW = W / 2;
   const legend = list
     .map((l, i) => {
-      const lx = r1(i * step), pct = ((l.size / total) * 100).toFixed(1) + "%";
-      return `<g class="up" style="animation-delay:${0.3 + i * 0.07}s">
+      const pct = ((l.size / total) * 100).toFixed(1) + "%";
+      const delay = `style="animation-delay:${0.3 + i * 0.07}s"`;
+      if (narrow) {
+        const lx = (i % 2) * colW, ly = 96 + Math.floor(i / 2) * 28;
+        return `<g class="up" ${delay}>
+  <circle cx="${lx + 4}" cy="${ly - 5}" r="3.5" fill="${shade(i)}"/>
+  <text x="${lx + 14}" y="${ly}" font-size="14">${esc(l.name)}</text>
+  <text class="mono" x="${lx + colW - 24}" y="${ly}" font-size="12" text-anchor="end">${pct}</text>
+</g>`;
+      }
+      const lx = r1(i * step);
+      return `<g class="up" ${delay}>
   <circle cx="${lx + 4}" cy="91" r="3.5" fill="${shade(i)}"/>
   <text x="${lx + 14}" y="96" font-size="13">${esc(l.name)}</text>
   <text class="mono" x="${lx + 14}" y="114" font-size="11">${pct}</text>
@@ -475,14 +508,14 @@ function languages(t, d) {
     })
     .join("\n");
   const body = `
-<text class="mono" x="0" y="20" font-size="11">LANGUAGES · PUBLIC REPOSITORIES</text>
-<text class="mono" x="840" y="20" font-size="11" text-anchor="end">BY SIZE OF CODE</text>
-<path class="rule" d="M0 34H840"/>
+<text class="mono" x="0" y="20" font-size="11">${narrow ? "LANGUAGES" : "LANGUAGES · PUBLIC REPOSITORIES"}</text>
+<text class="mono" x="${W}" y="20" font-size="11" text-anchor="end">BY SIZE OF CODE</text>
+<path class="rule" d="M0 34H${W}"/>
 ${bar}
 ${legend}`;
   const css = `.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s ${EASE_CSS} both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}`;
-  return svg(840, 124, `Languages: ${list.map((l) => `${l.name} ${((l.size / total) * 100).toFixed(1)}%`).join(", ")}`, t, css, body, acc);
+  return svg(W, narrow ? 96 + Math.ceil(list.length / 2) * 28 - 6 : 124, `Languages: ${list.map((l) => `${l.name} ${((l.size / total) * 100).toFixed(1)}%`).join(", ")}`, t, css, body, acc);
 }
 
 // ── Words: what I bring, and where I brought it ───────────────────────────────────
@@ -556,13 +589,38 @@ function glyphs(t, acc) {
   return [zero, fast, team];
 }
 
-function bring(t) {
-  const acc = t.acc.bring;
-  const items = [
-    ["Zero to production", "I take products from a blank page to production, then stay and own them. NeevCloud's billing platform started with no spec, and it's mine end to end."],
-    ["Speed people feel", "Slow is a bug to me. Page load from 13.4s to 2.1s, a core query from 10.2s to 0.4s, Lighthouse up by a fifth."],
-    ["Teams that ship faster", "I have led teams of 3 and 5, and I build what others reuse: a WCAG AA component library, and tooling adopted office-wide."],
-  ];
+const BRING = [
+  ["Zero to production", "I take products from a blank page to production, then stay and own them. NeevCloud's billing platform started with no spec, and it's mine end to end."],
+  ["Speed people feel", "Slow is a bug to me. Page load from 13.4s to 2.1s, a core query from 10.2s to 0.4s, Lighthouse up by a fifth."],
+  ["Teams that ship faster", "I have led teams of 3 and 5, and I build what others reuse: a WCAG AA component library, and tooling adopted office-wide."],
+];
+const bringTitle = `What I bring: ${BRING.map(([a, b]) => `${a}. ${b}`).join(" ")}`;
+
+// Narrow: the three stacked, each drawing beside its words.
+function bringNarrow(t) {
+  const acc = t.acc.bring, g = glyphs(t, acc), X = 96, TW = W_NARROW - X;
+  let y = 52, out = "";
+  BRING.forEach(([title, body], i) => {
+    const n = wrap(body, TW, 14).length;
+    out += `<g class="up" style="animation-delay:${0.1 + i * 0.12}s">
+  <g transform="translate(-6 ${y - 6})">${g[i]}</g>
+  <text class="mono accf" x="${X}" y="${y + 6}" font-size="11">0${i + 1}</text>
+  <text x="${X}" y="${y + 30}" font-size="17" font-weight="600">${esc(title)}</text>
+  ${lines(body, X, y + 54, TW, 14, 21, "muted")}
+</g>`;
+    y += Math.max(84, 54 + (n - 1) * 21 + 16) + 18;
+    if (i < BRING.length - 1) out += `<path class="rule" d="M${X} ${y - 18}H${W_NARROW}"/>`;
+  });
+  const body = `
+<text class="mono" x="0" y="20" font-size="11">WHAT I BRING</text>
+<path class="rule" d="M0 34H${W_NARROW}"/>
+${out}`;
+  return svg(W_NARROW, y - 8, bringTitle, t, "", body, acc);
+}
+
+function bring(t, narrow = false) {
+  if (narrow) return bringNarrow(t);
+  const acc = t.acc.bring, items = BRING;
   const g = glyphs(t, acc), w = 280;
   const tallest = Math.max(...items.map(([, b]) => wrap(b, w - 34, 13.5).length));
   const h = 182 + (tallest - 1) * 20 + 18;
@@ -581,44 +639,57 @@ function bring(t) {
 <text class="mono" x="0" y="20" font-size="11">WHAT I BRING</text>
 <path class="rule" d="M0 34H840"/>
 ${cols}`;
-  return svg(840, h, `What I bring: ${items.map(([a, b]) => `${a}. ${b}`).join(" ")}`, t, "", body, acc);
+  return svg(840, h, bringTitle, t, "", body, acc);
 }
 
-function work(t) {
-  const acc = t.acc.work;
-  const roles = [
-    ["NOV 2025 – NOW", "NeevCloud", "SDE II · AI and GPU cloud", [
-      "Built the company's billing and operations platform from scratch, and own it end to end: 15+ databases, 50+ tables, 118 REST endpoints, and the cross-team decisions that shape it.",
-      "Set its bar: a CI gate of 2,240 tests with custom guards, one shared data grid for 54 tables, and security hardening. Co-lead of the Python SDK.",
-    ]],
-    ["FEB – NOV 2025", "Infosys BPM", "Systems Engineer, Frontend", [
-      "Led a team of 3 on a drag-and-drop reconciliation workflow builder. My component library lifted team velocity 25%, and the Biome and Husky setup I brought in went office-wide.",
-    ]],
-    ["JUN – SEP 2024", "Webknot Technologies", "SDE Intern", [
-      "Led a team of 5 rebuilding Printvenue's store from PHP to Next.js, owning cart, checkout, payments and SEO. Cart completion up 15%.",
-    ]],
-    ["FEB – APR 2024", "Starwatch Technologies", "Full Stack Intern", [
-      "Live tracking for 150+ vehicles: moved filtering to a FastAPI backend and cut page load from 13.4s to 2.1s.",
-    ]],
-    ["2022 – 2025", "Freelance", "Full Stack, part-time", [
-      "A live IoT dashboard for ~20 devices across 5+ ponds, and a weather app shipped to AWS EKS in about 80 hours.",
-    ]],
-  ];
-  const X = 150, TEXT = 840 - X - 22;
+const ROLES = [
+  ["NOV 2025 – NOW", "NeevCloud", "SDE II · AI and GPU cloud", [
+    "Built the company's billing and operations platform from scratch, and own it end to end: 15+ databases, 50+ tables, 118 REST endpoints, and the cross-team decisions that shape it.",
+    "Set its bar: a CI gate of 2,240 tests with custom guards, one shared data grid for 54 tables, and security hardening. Co-lead of the Python SDK.",
+  ]],
+  ["FEB – NOV 2025", "Infosys BPM", "Systems Engineer, Frontend", [
+    "Led a team of 3 on a drag-and-drop reconciliation workflow builder. My component library lifted team velocity 25%, and the Biome and Husky setup I brought in went office-wide.",
+  ]],
+  ["JUN – SEP 2024", "Webknot Technologies", "SDE Intern", [
+    "Led a team of 5 rebuilding Printvenue's store from PHP to Next.js, owning cart, checkout, payments and SEO. Cart completion up 15%.",
+  ]],
+  ["FEB – APR 2024", "Starwatch Technologies", "Full Stack Intern", [
+    "Live tracking for 150+ vehicles: moved filtering to a FastAPI backend and cut page load from 13.4s to 2.1s.",
+  ]],
+  ["2022 – 2025", "Freelance", "Full Stack, part-time", [
+    "A live IoT dashboard for ~20 devices across 5+ ponds, and a weather app shipped to AWS EKS in about 80 hours.",
+  ]],
+];
+
+// Wide: dates in their own column, then the spine, then the words.
+// Narrow: the spine at the edge, and the date, company and role stacked over the words.
+function work(t, narrow = false) {
+  const acc = t.acc.work, roles = ROLES;
+  const W = narrow ? W_NARROW : 840;
+  const X = narrow ? 6 : 150, TX = X + (narrow ? 20 : 22), TEXT = W - TX;
+  const size = narrow ? 14 : 13.5, lead = narrow ? 21 : 20;
   let y = 64, rows = "", dots = [];
   roles.forEach(([when, org, role, points], i) => {
     const delay = 0.15 + i * 0.12;
-    let row = `<text class="mono${i === 0 ? " accf" : ""}" x="0" y="${y}" font-size="11">${esc(when)}</text>
-  <text x="${X + 22}" y="${y + 1}" font-size="16" font-weight="600">${esc(org)}<tspan class="muted" font-weight="400" dx="8">${esc(role)}</tspan></text>`;
-    let ly = y + 25;
+    const date = `<text class="mono${i === 0 ? " accf" : ""}" x="${narrow ? TX : 0}" y="${y}" font-size="11">${esc(when)}</text>`;
+    let row, ly;
+    if (narrow) {
+      row = `${date}
+  <text x="${TX}" y="${y + 25}" font-size="17" font-weight="600">${esc(org)}</text>
+  <text class="muted" x="${TX}" y="${y + 46}" font-size="14">${esc(role)}</text>`;
+      ly = y + 72;
+    } else {
+      row = `${date}
+  <text x="${TX}" y="${y + 1}" font-size="16" font-weight="600">${esc(org)}<tspan class="muted" font-weight="400" dx="8">${esc(role)}</tspan></text>`;
+      ly = y + 25;
+    }
     for (const p of points) {
-      const ls = wrap(p, TEXT, 13.5);
-      row += lines(p, X + 22, ly, TEXT, 13.5, 20, "muted");
-      ly += ls.length * 20 + 4;
+      row += lines(p, TX, ly, TEXT, size, lead, "muted");
+      ly += wrap(p, TEXT, size).length * lead + 4;
     }
     dots.push([y - 4, i === 0, delay]);
     rows += `<g class="up" style="animation-delay:${delay}s">${row}</g>\n`;
-    y = ly + 18;
+    y = ly + (narrow ? 22 : 18);
   });
   const h = y - 10;
   const spine = `<path class="mid nf draw" pathLength="1" d="M${X} ${dots[0][0]}V${dots[dots.length - 1][0]}" style="animation-duration:1.4s;animation-delay:.1s"/>`;
@@ -631,32 +702,36 @@ function work(t) {
     .join("");
   const body = `
 <text class="mono" x="0" y="20" font-size="11">EXPERIENCE</text>
-<text class="mono" x="840" y="20" font-size="11" text-anchor="end">FULL RESUME ON MANJUNATH18.VERCEL.APP</text>
-<path class="rule" d="M0 34H840"/>
+<text class="mono" x="${W}" y="20" font-size="11" text-anchor="end">${narrow ? "FULL RESUME ON MY SITE" : "FULL RESUME ON MANJUNATH18.VERCEL.APP"}</text>
+<path class="rule" d="M0 34H${W}"/>
 ${spine}
 ${rows}${marks}`;
-  return svg(840, h, `Experience: ${roles.map(([w, o, r, p]) => `${o}, ${r}, ${w}. ${p.join(" ")}`).join(" ")}`, t, "", body, acc);
+  return svg(W, h, `Experience: ${roles.map(([w, o, r, p]) => `${o}, ${r}, ${w}. ${p.join(" ")}`).join(" ")}`, t, "", body, acc);
 }
 
 // ── Write ─────────────────────────────────────────────────────────────────────────
 
 mkdirSync(OUT, { recursive: true });
 const write = (name, text) => writeFileSync(new URL(name, OUT), text);
-for (const [mode, t] of Object.entries(THEMES)) {
-  write(`header-${mode}.svg`, header(t));
-  write(`bring-${mode}.svg`, bring(t));
-  write(`work-${mode}.svg`, work(t));
-}
+// Every card in four files: light and dark, each wide and narrow (-m, for phones).
+const SIZES = [["", false], ["-m", true]];
+for (const [mode, t] of Object.entries(THEMES))
+  for (const [suffix, narrow] of SIZES) {
+    write(`header-${mode}${suffix}.svg`, header(t, narrow));
+    write(`bring-${mode}${suffix}.svg`, bring(t, narrow));
+    write(`work-${mode}${suffix}.svg`, work(t, narrow));
+  }
 
 if (!TOKEN) {
   console.log("No token: wrote the header and the word cards only. Set GITHUB_TOKEN to draw the stats.");
 } else {
   const data = await load();
   const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  for (const [mode, t] of Object.entries(THEMES)) {
-    write(`stats-${mode}.svg`, stats(t, data, built));
-    write(`activity-${mode}.svg`, city(t, data));
-    write(`languages-${mode}.svg`, languages(t, data));
-  }
+  for (const [mode, t] of Object.entries(THEMES))
+    for (const [suffix, narrow] of SIZES) {
+      write(`stats-${mode}${suffix}.svg`, stats(t, data, built, narrow));
+      write(`activity-${mode}${suffix}.svg`, city(t, data, narrow));
+      write(`languages-${mode}${suffix}.svg`, languages(t, data, narrow));
+    }
   console.log(`Drew ${data.year} contributions, ${data.langs.length} languages, ${data.prs} PRs.`);
 }
