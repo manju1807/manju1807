@@ -247,7 +247,19 @@ async function gql(query, variables = {}) {
   return json.data;
 }
 
+// Says which token is in use and how much it can see, so a token without private access shows up in the log.
+async function describeToken() {
+  const which = process.env.PROFILE_TOKEN ? "PROFILE_TOKEN" : "GITHUB_TOKEN";
+  try {
+    const { viewer } = await gql(`{viewer{login repositories(privacy:PRIVATE,ownerAffiliations:OWNER){totalCount}}}`);
+    console.log(`Token: ${which}, acting as ${viewer.login}, sees ${viewer.repositories.totalCount} private repos.`);
+  } catch {
+    console.log(`Token: ${which}, which cannot read the viewer (a workflow token): public data only.`);
+  }
+}
+
 async function load() {
+  await describeToken();
   const { user } = await gql(
     `query($login:String!){user(login:$login){
       createdAt

@@ -34,6 +34,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
+          # Another run may have pushed while this one drew: build on top of it, keeping these SVGs.
+          git fetch -q origin main
+          git reset -q origin/main
           git add assets
           if git diff --cached --quiet; then
             echo "Nothing changed."
