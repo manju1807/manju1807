@@ -256,6 +256,22 @@ async function describeToken() {
   } catch {
     console.log(`Token: ${which}, which cannot read the viewer (a workflow token): public data only.`);
   }
+  // REST supports fine-grained tokens fully, where GraphQL does not always.
+  try {
+    const repos = await rest("/user/repos?visibility=private&affiliation=owner&per_page=100");
+    const prs = await rest(`/search/issues?q=${encodeURIComponent(`author:${LOGIN} type:pr`)}&per_page=1`);
+    console.log(`REST: ${repos.length} private repos, ${prs.total_count} PRs by search.`);
+  } catch (err) {
+    console.log(`REST check failed: ${err.message}`);
+  }
+}
+
+async function rest(path) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "profile-readme-build" },
+  });
+  if (!res.ok) throw new Error(`${res.status} on ${path.split("?")[0]}`);
+  return res.json();
 }
 
 async function load() {
