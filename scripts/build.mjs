@@ -14,8 +14,9 @@ const TOKEN = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || process.e
 
 const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif`;
 const MONO = `ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace`;
-// Phones get their own layout of each card, 420 wide, which a phone shows near its real size.
-const W_NARROW = 420;
+// Phones get their own layout of each card, 340 wide: GitHub's phone page leaves about 294px for
+// an image, so a phone shows it at nearly its real size.
+const W_NARROW = 340;
 
 // The Hairline palette, with the plate set to GitHub's own background so plates hide what is behind them.
 // Each card takes one accent, as each figure does on the portfolio, from the portfolio's own palette.
@@ -226,7 +227,7 @@ function header(t, narrow = false) {
   const words = (x, y) => `<g transform="translate(${x} ${y})">
   <text class="mono up" x="0" y="0" font-size="12" style="animation-delay:.1s">SDE II · NEEVCLOUD · BENGALURU</text>
   <text class="up" x="-2" y="50" font-size="46" font-weight="600" letter-spacing="-1" style="animation-delay:.2s">Manjunath R</text>
-  <path class="rule fade" d="M0 72H${narrow ? 372 : 300}" style="animation-delay:.5s"/>
+  <path class="rule fade" d="M0 72H${narrow ? W_NARROW - 48 : 300}" style="animation-delay:.5s"/>
   <path class="acc draw nf" pathLength="1" d="M0 72H64" style="stroke-width:2;animation-delay:.6s"/>
   <text class="up" x="0" y="102" font-size="18" style="animation-delay:.35s">Frontend and full-stack engineer.</text>
   <text class="up muted" x="0" y="128" font-size="16" style="animation-delay:.45s">I build fast, accessible web apps.</text>
@@ -235,8 +236,8 @@ function header(t, narrow = false) {
   // Narrow: the words, then the figure under them.
   if (narrow) {
     const body = `${words(24, 40)}
-<g class="fade" style="animation-delay:.2s"><g transform="translate(${210 - 200 * 0.72} ${292 - 166 * 0.72}) scale(.72)">${figure}</g></g>`;
-    return svg(W_NARROW, 400, title, t, "", body, acc);
+<g class="fade" style="animation-delay:.2s"><g transform="translate(${W_NARROW / 2 - 200 * 0.7} ${286 - 166 * 0.7}) scale(.7)">${figure}</g></g>`;
+    return svg(W_NARROW, 390, title, t, "", body, acc);
   }
   const body = `
 <g class="fade" style="animation-delay:.2s"><g transform="translate(468 -14) scale(.84)">${figure}</g></g>
@@ -495,7 +496,7 @@ function languages(t, d, narrow = false) {
         const lx = (i % 2) * colW, ly = 96 + Math.floor(i / 2) * 28;
         return `<g class="up" ${delay}>
   <circle cx="${lx + 4}" cy="${ly - 5}" r="3.5" fill="${shade(i)}"/>
-  <text x="${lx + 14}" y="${ly}" font-size="14">${esc(l.name)}</text>
+  <text x="${lx + 14}" y="${ly}" font-size="15">${esc(l.name)}</text>
   <text class="mono" x="${lx + colW - 24}" y="${ly}" font-size="12" text-anchor="end">${pct}</text>
 </g>`;
       }
@@ -598,17 +599,17 @@ const bringTitle = `What I bring: ${BRING.map(([a, b]) => `${a}. ${b}`).join(" "
 
 // Narrow: the three stacked, each drawing beside its words.
 function bringNarrow(t) {
-  const acc = t.acc.bring, g = glyphs(t, acc), X = 96, TW = W_NARROW - X;
+  const acc = t.acc.bring, g = glyphs(t, acc), X = 84, TW = W_NARROW - X;
   let y = 52, out = "";
   BRING.forEach(([title, body], i) => {
-    const n = wrap(body, TW, 14).length;
+    const n = wrap(body, TW, 15).length;
     out += `<g class="up" style="animation-delay:${0.1 + i * 0.12}s">
-  <g transform="translate(-6 ${y - 6})">${g[i]}</g>
+  <g transform="translate(0 ${y - 4}) scale(.82)">${g[i]}</g>
   <text class="mono accf" x="${X}" y="${y + 6}" font-size="11">0${i + 1}</text>
-  <text x="${X}" y="${y + 30}" font-size="17" font-weight="600">${esc(title)}</text>
-  ${lines(body, X, y + 54, TW, 14, 21, "muted")}
+  <text x="${X}" y="${y + 30}" font-size="18" font-weight="600">${esc(title)}</text>
+  ${lines(body, X, y + 55, TW, 15, 22, "muted")}
 </g>`;
-    y += Math.max(84, 54 + (n - 1) * 21 + 16) + 18;
+    y += Math.max(84, 55 + (n - 1) * 22 + 16) + 18;
     if (i < BRING.length - 1) out += `<path class="rule" d="M${X} ${y - 18}H${W_NARROW}"/>`;
   });
   const body = `
@@ -667,7 +668,7 @@ function work(t, narrow = false) {
   const acc = t.acc.work, roles = ROLES;
   const W = narrow ? W_NARROW : 840;
   const X = narrow ? 6 : 150, TX = X + (narrow ? 20 : 22), TEXT = W - TX;
-  const size = narrow ? 14 : 13.5, lead = narrow ? 21 : 20;
+  const size = narrow ? 15 : 13.5, lead = narrow ? 22 : 20;
   let y = 64, rows = "", dots = [];
   roles.forEach(([when, org, role, points], i) => {
     const delay = 0.15 + i * 0.12;
@@ -675,9 +676,9 @@ function work(t, narrow = false) {
     let row, ly;
     if (narrow) {
       row = `${date}
-  <text x="${TX}" y="${y + 25}" font-size="17" font-weight="600">${esc(org)}</text>
-  <text class="muted" x="${TX}" y="${y + 46}" font-size="14">${esc(role)}</text>`;
-      ly = y + 72;
+  <text x="${TX}" y="${y + 26}" font-size="18" font-weight="600">${esc(org)}</text>
+  <text class="muted" x="${TX}" y="${y + 48}" font-size="15">${esc(role)}</text>`;
+      ly = y + 75;
     } else {
       row = `${date}
   <text x="${TX}" y="${y + 1}" font-size="16" font-weight="600">${esc(org)}<tspan class="muted" font-weight="400" dx="8">${esc(role)}</tspan></text>`;
