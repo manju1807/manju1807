@@ -9,14 +9,17 @@
   <a href="mailto:rmanjunath18@outlook.com">Email</a>
 </p>
 
-I work across the whole app: React and Next.js on the front, Node.js and PostgreSQL behind it, all in TypeScript. At [NeevCloud](https://neevcloud.com), an AI and GPU cloud, I built the billing and operations platform from scratch, with no spec, and I own it end to end.
+I build products from a blank page to production, make them fast, and leave the teams around them shipping faster. Right now that's the billing and operations platform at [NeevCloud](https://neevcloud.com), an AI and GPU cloud, and its [Python SDK](https://github.com/NeevCloudAI).
 
-**Now** &nbsp;SDE II at NeevCloud
-- 118 REST endpoints across 15+ databases; 220+ of ~240 PRs
-- User-metrics query from 10.2s to 0.4s; out-of-memory crashes ended by moving work into PostgreSQL
-- Co-lead of the [NeevCloud Python SDK](https://github.com/NeevCloudAI)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bring-dark.svg">
+  <img alt="What I bring: zero to production, speed people feel, and teams that ship faster" src="assets/bring-light.svg" width="100%">
+</picture>
 
-**Before** &nbsp;Infosys BPM · Webknot · Starwatch · freelance
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
+  <img alt="Experience: NeevCloud, Infosys BPM, Webknot Technologies, Starwatch Technologies and freelance work" src="assets/work-light.svg" width="100%">
+</picture>
 
 <sub>TypeScript · React · Next.js · Node.js · PostgreSQL · Python · FastAPI · Docker · Kubernetes · AWS</sub>
 

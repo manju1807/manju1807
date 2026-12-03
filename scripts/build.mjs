@@ -20,11 +20,11 @@ const MONO = `ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation M
 const THEMES = {
   light: {
     plate: "#ffffff", hi: "#1f2328", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", text: "#1f2328", muted: "#656d76",
-    acc: { header: "#3d63dd", stats: "#0e7f86", city: "#1d8656", langs: "#c9561c" },
+    acc: { header: "#3d63dd", stats: "#0e7f86", city: "#1d8656", langs: "#c9561c", bring: "#c23f6c", work: "#1f7fb8" },
   },
   dark: {
     plate: "#0d1117", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", text: "#e6edf3", muted: "#9198a1",
-    acc: { header: "#93a9ff", stats: "#5fd0d6", city: "#62d6a2", langs: "#ffa06b" },
+    acc: { header: "#93a9ff", stats: "#5fd0d6", city: "#62d6a2", langs: "#ffa06b", bring: "#f48fb3", work: "#7cc4f5" },
   },
 };
 // Mixes two #rrggbb colours: 0 gives a, 1 gives b.
@@ -485,14 +485,171 @@ ${legend}`;
   return svg(840, 124, `Languages: ${list.map((l) => `${l.name} ${((l.size / total) * 100).toFixed(1)}%`).join(", ")}`, t, css, body, acc);
 }
 
+// ── Words: what I bring, and where I brought it ───────────────────────────────────
+
+// Breaks text into lines that fit a width, from an average glyph width for the system sans.
+function wrap(text, width, size) {
+  const max = Math.floor(width / (size * 0.5));
+  const lines = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    if (line && (line + " " + word).length > max) { lines.push(line); line = word; }
+    else line = line ? line + " " + word : word;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+const lines = (text, x, y, width, size, lead, cls = "") =>
+  wrap(text, width, size)
+    .map((l, i) => `<text class="${cls}" x="${x}" y="${y + i * lead}" font-size="${size}">${esc(l)}</text>`)
+    .join("");
+
+// Three small Hairline drawings, one per strength, each fitted into an 84 × 64 box.
+function glyphs(t, acc) {
+  const C = Cam(45, 0.5, 1.5);
+  const one = (box, draw) => {
+    fit(C, box, 42, 34);
+    return draw(proj(C), facing(C));
+  };
+  const plate = (P, f, x0, y0, x1, y1, z0, z1, style = "") => {
+    const [ring, inner] = rings(x0, y0, x1, y1, 4, 1.2);
+    const s = solid(P, f, ring, inner, z0, z1);
+    return `<path ${style} d="${s.sil}"/><path class="nf lo" d="${s.crease}"/>`;
+  };
+  const rise = (dz, delay) =>
+    `<animateTransform attributeName="transform" type="translate" begin="${delay}s" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="${EASE}" values="0 0;0 ${r1(-dz)}"/>`;
+
+  // 01, from zero: a plate lifting off the dashed outline of where it started.
+  const zero = one([[0, 0, 0], [30, 30, 0], [0, 0, 22], [30, 30, 22]], (P, f) => {
+    const [ring] = rings(0, 0, 30, 30, 4, 1.2);
+    const lift = 16 * C.S * Math.sqrt(1 - C.k * C.k);
+    const ex = extremes(P, ring);
+    const drops = ex.map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, 16))).join("");
+    return `<path class="dash" d="${poly(ringAt(P, ring, 0))}"/>
+<path class="dash fade" style="animation-delay:1.3s" d="${drops}"/>
+<g>${rise(lift, 0.4)}${plate(P, f, 0, 0, 30, 30, 0, 4, `style="stroke:${acc}"`)}</g>`;
+  });
+
+  // 02, fast: three columns stepping down, the shortest lit.
+  const fast = one([[0, 0, 0], [40, 12, 0], [0, 0, 30], [40, 12, 30]], (P, f) =>
+    [[0, 30], [14, 15], [28, 5]].map(([x, h], i) => {
+      const [ring, inner] = rings(x, 0, x + 10, 12, 2, 1);
+      const flat = solid(P, f, ring, inner, 0, 0.6), tall = solid(P, f, ring, inner, 0, h);
+      const grow = (a, b) =>
+        `<animate attributeName="d" begin="${0.4 + i * 0.15}s" dur="1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="${EASE}" values="${a};${b}"/>`;
+      const stroke = i === 2 ? `style="stroke:${acc}"` : `class="edge"`;
+      return `<path ${stroke} d="${flat.sil}">${grow(flat.sil, tall.sil)}</path><path class="nf lo" d="${flat.crease}">${grow(flat.crease, tall.crease)}</path>`;
+    }).join(""),
+  );
+
+  // 03, teams: three plates side by side, the middle one raised and lit.
+  const team = one([[0, 0, 0], [52, 16, 0], [0, 0, 14], [52, 16, 14]], (P, f) =>
+    [0, 18, 36].map((x, i) => {
+      const z = i === 1 ? 8 : 0;
+      const lift = 8 * C.S * Math.sqrt(1 - C.k * C.k);
+      const style = i === 1 ? `style="stroke:${acc}"` : `class="edge"`;
+      return i === 1
+        ? `<g>${rise(lift, 0.6)}${plate(P, f, x, 0, x + 16, 16, 0, 4, style)}</g>`
+        : plate(P, f, x, 0, x + 16, 16, z, z + 4, style);
+    }).join(""),
+  );
+  return [zero, fast, team];
+}
+
+function bring(t) {
+  const acc = t.acc.bring;
+  const items = [
+    ["Zero to production", "I take products from a blank page to production, then stay and own them. NeevCloud's billing platform started with no spec, and it's mine end to end."],
+    ["Speed people feel", "Slow is a bug to me. Page load from 13.4s to 2.1s, a core query from 10.2s to 0.4s, Lighthouse up by a fifth."],
+    ["Teams that ship faster", "I have led teams of 3 and 5, and I build what others reuse: a WCAG AA component library, and tooling adopted office-wide."],
+  ];
+  const g = glyphs(t, acc), w = 280;
+  const tallest = Math.max(...items.map(([, b]) => wrap(b, w - 34, 13.5).length));
+  const h = 182 + (tallest - 1) * 20 + 18;
+  const cols = items
+    .map(([title, body], i) => {
+      const x = i * w + (i ? 16 : 0);
+      return `<g class="up" style="animation-delay:${0.1 + i * 0.12}s">
+  <g transform="translate(${x - 6} 44)">${g[i]}</g>
+  <text class="mono accf" x="${x}" y="134" font-size="11">0${i + 1}</text>
+  <text x="${x}" y="158" font-size="17" font-weight="600">${esc(title)}</text>
+  ${lines(body, x, 182, w - 34, 13.5, 20, "muted")}
+</g>${i ? `<path class="rule" d="M${i * w} 120V${h - 6}"/>` : ""}`;
+    })
+    .join("\n");
+  const body = `
+<text class="mono" x="0" y="20" font-size="11">WHAT I BRING</text>
+<path class="rule" d="M0 34H840"/>
+${cols}`;
+  return svg(840, h, `What I bring: ${items.map(([a, b]) => `${a}. ${b}`).join(" ")}`, t, "", body, acc);
+}
+
+function work(t) {
+  const acc = t.acc.work;
+  const roles = [
+    ["NOV 2025 – NOW", "NeevCloud", "SDE II · AI and GPU cloud", [
+      "Built the company's billing and operations platform from scratch, and own it end to end: 15+ databases, 50+ tables, 118 REST endpoints, and the cross-team decisions that shape it.",
+      "Set its bar: a CI gate of 2,240 tests with custom guards, one shared data grid for 54 tables, and security hardening. Co-lead of the Python SDK.",
+    ]],
+    ["FEB – NOV 2025", "Infosys BPM", "Systems Engineer, Frontend", [
+      "Led a team of 3 on a drag-and-drop reconciliation workflow builder. My component library lifted team velocity 25%, and the Biome and Husky setup I brought in went office-wide.",
+    ]],
+    ["JUN – SEP 2024", "Webknot Technologies", "SDE Intern", [
+      "Led a team of 5 rebuilding Printvenue's store from PHP to Next.js, owning cart, checkout, payments and SEO. Cart completion up 15%.",
+    ]],
+    ["FEB – APR 2024", "Starwatch Technologies", "Full Stack Intern", [
+      "Live tracking for 150+ vehicles: moved filtering to a FastAPI backend and cut page load from 13.4s to 2.1s.",
+    ]],
+    ["2022 – 2025", "Freelance", "Full Stack, part-time", [
+      "A live IoT dashboard for ~20 devices across 5+ ponds, and a weather app shipped to AWS EKS in about 80 hours.",
+    ]],
+  ];
+  const X = 150, TEXT = 840 - X - 22;
+  let y = 64, rows = "", dots = [];
+  roles.forEach(([when, org, role, points], i) => {
+    const delay = 0.15 + i * 0.12;
+    let row = `<text class="mono${i === 0 ? " accf" : ""}" x="0" y="${y}" font-size="11">${esc(when)}</text>
+  <text x="${X + 22}" y="${y + 1}" font-size="16" font-weight="600">${esc(org)}<tspan class="muted" font-weight="400" dx="8">${esc(role)}</tspan></text>`;
+    let ly = y + 25;
+    for (const p of points) {
+      const ls = wrap(p, TEXT, 13.5);
+      row += lines(p, X + 22, ly, TEXT, 13.5, 20, "muted");
+      ly += ls.length * 20 + 4;
+    }
+    dots.push([y - 4, i === 0, delay]);
+    rows += `<g class="up" style="animation-delay:${delay}s">${row}</g>\n`;
+    y = ly + 18;
+  });
+  const h = y - 10;
+  const spine = `<path class="mid nf draw" pathLength="1" d="M${X} ${dots[0][0]}V${dots[dots.length - 1][0]}" style="animation-duration:1.4s;animation-delay:.1s"/>`;
+  const marks = dots
+    .map(([cy, now, delay]) =>
+      now
+        ? `<g class="fade" style="animation-delay:${delay}s"><circle cx="${X}" cy="${cy}" r="7" style="fill:none;stroke:${acc};stroke-opacity:.35"/><circle cx="${X}" cy="${cy}" r="3.5" style="stroke:none;fill:${acc}"/></g>`
+        : `<circle class="fade" cx="${X}" cy="${cy}" r="3.5" style="fill:${t.plate};stroke:${t.edge};animation-delay:${delay}s"/>`,
+    )
+    .join("");
+  const body = `
+<text class="mono" x="0" y="20" font-size="11">EXPERIENCE</text>
+<text class="mono" x="840" y="20" font-size="11" text-anchor="end">FULL RESUME ON MANJUNATH18.VERCEL.APP</text>
+<path class="rule" d="M0 34H840"/>
+${spine}
+${rows}${marks}`;
+  return svg(840, h, `Experience: ${roles.map(([w, o, r, p]) => `${o}, ${r}, ${w}. ${p.join(" ")}`).join(" ")}`, t, "", body, acc);
+}
+
 // ── Write ─────────────────────────────────────────────────────────────────────────
 
 mkdirSync(OUT, { recursive: true });
 const write = (name, text) => writeFileSync(new URL(name, OUT), text);
-for (const [mode, t] of Object.entries(THEMES)) write(`header-${mode}.svg`, header(t));
+for (const [mode, t] of Object.entries(THEMES)) {
+  write(`header-${mode}.svg`, header(t));
+  write(`bring-${mode}.svg`, bring(t));
+  write(`work-${mode}.svg`, work(t));
+}
 
 if (!TOKEN) {
-  console.log("No token: wrote the header only. Set GITHUB_TOKEN to draw the stats.");
+  console.log("No token: wrote the header and the word cards only. Set GITHUB_TOKEN to draw the stats.");
 } else {
   const data = await load();
   const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
