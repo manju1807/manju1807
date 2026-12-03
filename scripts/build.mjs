@@ -16,10 +16,20 @@ const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,
 const MONO = `ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace`;
 
 // The Hairline palette, with the plate set to GitHub's own background so plates hide what is behind them.
+// Each card takes one accent, as each figure does on the portfolio, from the portfolio's own palette.
 const THEMES = {
-  light: { plate: "#ffffff", hi: "#1f2328", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", text: "#1f2328", muted: "#656d76" },
-  dark: { plate: "#0d1117", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", text: "#e6edf3", muted: "#9198a1" },
+  light: {
+    plate: "#ffffff", hi: "#1f2328", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", text: "#1f2328", muted: "#656d76",
+    acc: { header: "#3d63dd", stats: "#0e7f86", city: "#1d8656", langs: "#c9561c" },
+  },
+  dark: {
+    plate: "#0d1117", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", text: "#e6edf3", muted: "#9198a1",
+    acc: { header: "#93a9ff", stats: "#5fd0d6", city: "#62d6a2", langs: "#ffa06b" },
+  },
 };
+// Mixes two #rrggbb colours: 0 gives a, 1 gives b.
+const mix = (a, b, k) =>
+  "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
 const EASE = "0.32 0.72 0 1"; // Hairline's lift curve
 const EASE_CSS = "cubic-bezier(.32,.72,0,1)";
 
@@ -105,7 +115,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const fmt = (n) => n.toLocaleString("en-US");
 const day = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-function svg(w, h, title, t, css, body) {
+function svg(w, h, title, t, css, body, acc = t.hi) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
 <style>
@@ -117,6 +127,9 @@ path,ellipse{fill:${t.plate};stroke-width:1;vector-effect:non-scaling-stroke;str
 .dash{fill:none;stroke:${t.mid};stroke-dasharray:1 3}
 .rule{stroke:${t.lo};fill:none}
 .dot{stroke:none;fill:${t.hi}}.dot.m{fill:${t.edge}}
+.acc{stroke:${acc}}.accf{fill:${acc}}text.accf{fill:${acc}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ${EASE_CSS} both}
+@keyframes draw{to{stroke-dashoffset:0}}
 .up{animation:up .9s ${EASE_CSS} both}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .fade{animation:fade 1.2s ${EASE_CSS} both}
@@ -157,7 +170,8 @@ function header(t) {
     `<animate attributeName="${attr}" dur="${DUR}s" repeatCount="indefinite" calcMode="spline" keyTimes="${keyTimes}" keySplines="${splines}" values="${values.join(";")}"/>`;
   const move = (values) =>
     `<animateTransform attributeName="transform" type="translate" dur="${DUR}s" repeatCount="indefinite" calcMode="spline" keyTimes="${keyTimes}" keySplines="${splines}" values="${values.join(";")}"/>`;
-  const lit = (i) => KEYS.map((k) => (k[2] === i ? t.hi : t.edge));
+  const acc = t.acc.header;
+  const lit = (i) => KEYS.map((k) => (k[2] === i ? acc : t.edge));
   const drops = (z0, z1) => ex.map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z1))).join("");
   const dot = (p, r, fill) => `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(r * C.S)}" ry="${r1(r * C.S * C.k)}" style="stroke:none;fill:${fill}"/>`;
 
@@ -187,7 +201,7 @@ function header(t) {
   // the interface plate: a window on its lid, with a title bar, three lights, a sidebar and three panes
   const SIDE = rrect(6, 19, 36, D - 6, 3, 4);
   const PANES = [rrect(42, 19, W - 6, 52, 3, 4), rrect(42, 58, 84, D - 6, 3, 4), rrect(90, 58, W - 6, D - 6, 3, 4)];
-  const firstLight = KEYS.map((k) => (k[2] < 0 ? t.hi : t.edge));
+  const firstLight = KEYS.map((k) => (k[2] < 0 ? acc : t.edge));
   const ui =
     plate(solid(P, front, pr, pi, 0, TU), 2) +
     `<path class="nf lo" d="${seg(P(4, 13, TU), P(W - 4, 13, TU))}"/>` +
@@ -196,7 +210,7 @@ function header(t) {
     [0, 1, 2].map((k) => {
       const p = P(10 + k * 6, 6.5, TU);
       return k === 0
-        ? `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(0.85 * C.S)}" ry="${r1(0.85 * C.S * C.k)}" style="stroke:none" fill="${t.hi}">${anim("fill", firstLight)}</ellipse>`
+        ? `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(0.85 * C.S)}" ry="${r1(0.85 * C.S * C.k)}" style="stroke:none" fill="${acc}">${anim("fill", firstLight)}</ellipse>`
         : dot(p, 0.85, t.edge);
     }).join("");
 
@@ -213,10 +227,11 @@ function header(t) {
   <text class="mono up" x="0" y="78" font-size="12" style="animation-delay:.1s">SDE II · NEEVCLOUD · BENGALURU</text>
   <text class="up" x="-2" y="128" font-size="46" font-weight="600" letter-spacing="-1" style="animation-delay:.2s">Manjunath R</text>
   <path class="rule fade" d="M0 150H300" style="animation-delay:.5s"/>
+  <path class="acc draw nf" pathLength="1" d="M0 150H64" style="stroke-width:2;animation-delay:.6s"/>
   <text class="up" x="0" y="180" font-size="18" style="animation-delay:.35s">Frontend and full-stack engineer.</text>
   <text class="up muted" x="0" y="206" font-size="16" style="animation-delay:.45s">I build fast, accessible web apps.</text>
 </g>`;
-  return svg(840, 250, "Manjunath R, frontend and full-stack engineer", t, "", body);
+  return svg(840, 250, "Manjunath R, frontend and full-stack engineer", t, "", body, acc);
 }
 
 // ── GitHub data ───────────────────────────────────────────────────────────────────
@@ -299,6 +314,7 @@ function stats(t, d, built) {
     .map(([n, label], i) => {
       const x = i * w + (i ? 22 : 0);
       return `<g class="up" style="animation-delay:${0.1 + i * 0.08}s">
+  <path class="acc nf" d="M${x} 52H${x + 16}" style="stroke-width:2"/>
   <text x="${x}" y="92" font-size="32" font-weight="500" letter-spacing="-.5" style="font-variant-numeric:tabular-nums">${esc(n)}</text>
   <text class="mono" x="${x}" y="118" font-size="11">${esc(label.toUpperCase())}</text>
 </g>${i ? `<path class="rule" d="M${r1(i * w)} 60V124"/>` : ""}`;
@@ -309,13 +325,13 @@ function stats(t, d, built) {
 <text class="mono" x="840" y="20" font-size="11" text-anchor="end">UPDATED ${esc(built.toUpperCase())}</text>
 <path class="rule" d="M0 34H840"/>
 ${cells}`;
-  return svg(840, 140, `GitHub stats: ${items.map(([n, l]) => `${n} ${l}`).join(", ")}`, t, "", body);
+  return svg(840, 140, `GitHub stats: ${items.map(([n, l]) => `${n} ${l}`).join(", ")}`, t, "", body, t.acc.stats);
 }
 
 // ── The contribution calendar, as a city of Hairline plates ───────────────────────
 
 function city(t, d) {
-  const CELL = 10, BOX = 7.4, MAXH = 46;
+  const CELL = 10, BOX = 7.4, MAXH = 46, acc = t.acc.city;
   const weeks = d.weeks;
   const cols = [];
   let max = 1, busiest = null;
@@ -352,13 +368,14 @@ function city(t, d) {
       continue;
     }
     const tall = solid(P, front, ring, inner, 0, height(col.n));
+    // Busier days lean further from the plain line colour into the accent.
     const hot = busiest && col.date === busiest.date;
-    const cls = hot ? "hi" : col.n / max > 0.5 ? "edge" : "mid";
+    const stroke = `style="stroke:${hot ? acc : mix(t.edge, acc, 0.15 + 0.75 * Math.sqrt(col.n / max))}"`;
     const begin = r1(0.25 + col.wi * 0.03 + col.dow * 0.012);
     const grow = (from, to) =>
       `<animate attributeName="d" begin="${begin}s" dur="1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="${EASE}" values="${from};${to}"/>`;
-    moving += `<path class="${cls}" d="${flat.sil}">${grow(flat.sil, tall.sil)}</path><path class="nf lo" d="${flat.crease}">${grow(flat.crease, tall.crease)}</path>`;
-    still += `<path class="${cls}" d="${tall.sil}"/><path class="nf lo" d="${tall.crease}"/>`;
+    moving += `<path ${stroke} d="${flat.sil}">${grow(flat.sil, tall.sil)}</path><path class="nf lo" d="${flat.crease}">${grow(flat.crease, tall.crease)}</path>`;
+    still += `<path ${stroke} d="${tall.sil}"/><path class="nf lo" d="${tall.crease}"/>`;
   }
 
   // Months along the front edge, at the first week each one starts.
@@ -381,8 +398,8 @@ function city(t, d) {
     const delay = r1(0.25 + busiest.wi * 0.03 + 1.1);
     mark = `<g class="fade" style="animation-delay:${delay}s">
   <path class="dash" d="${seg([top[0], top[1] - 3], end)}"/>
-  <ellipse class="dot" cx="${r1(top[0])}" cy="${r1(top[1])}" rx="2" ry="1"/>
-  <text class="mono" x="${r1(end[0])}" y="${r1(end[1] - 6)}" font-size="10" text-anchor="middle">${busiest.n} ON ${esc(day(busiest.date).toUpperCase())}</text>
+  <ellipse class="accf" style="stroke:none" cx="${r1(top[0])}" cy="${r1(top[1])}" rx="2" ry="1"/>
+  <text class="mono accf" x="${r1(end[0])}" y="${r1(end[1] - 6)}" font-size="10" text-anchor="middle">${busiest.n} ON ${esc(day(busiest.date).toUpperCase())}</text>
 </g>`;
   }
 
@@ -394,7 +411,7 @@ function city(t, d) {
 <g class="still">${still}</g>
 ${months}
 ${mark}`;
-  return svg(840, 280, `${fmt(d.year)} contributions in the last year, drawn as an isometric city of columns, one per day`, t, "", body);
+  return svg(840, 280, `${fmt(d.year)} contributions in the last year, drawn as an isometric city of columns, one per day`, t, "", body, acc);
 }
 
 // ── Languages ─────────────────────────────────────────────────────────────────────
@@ -404,12 +421,14 @@ function languages(t, d) {
   const top = d.langs.slice(0, 6);
   const rest = total - top.reduce((n, l) => n + l.size, 0);
   const list = rest > 0 ? [...top, { name: "Other", color: t.edge, size: rest }] : top;
-  const shades = [t.hi, t.edge, t.mid, t.lo];
+  // The accent, fading toward the faint line colour language by language.
+  const acc = t.acc.langs;
+  const shade = (i) => (i === 0 ? acc : mix(mix(acc, t.edge, 0.55), t.lo, (i - 1) / Math.max(1, list.length - 1)));
   let x = 0;
   const bar = list
     .map((l, i) => {
       const w = (l.size / total) * 840;
-      const fill = i < shades.length ? shades[i] : t.lo;
+      const fill = shade(i);
       const part = `<rect x="${r1(x)}" y="56" width="${r1(Math.max(w - 2, 1))}" height="6" rx="1.5" fill="${fill}" class="grow" style="animation-delay:${0.15 + i * 0.1}s"/>`;
       x += w;
       return part;
@@ -421,7 +440,7 @@ function languages(t, d) {
     .map((l, i) => {
       const lx = r1(i * step), pct = ((l.size / total) * 100).toFixed(1) + "%";
       return `<g class="up" style="animation-delay:${0.3 + i * 0.07}s">
-  <circle cx="${lx + 4}" cy="91" r="3.5" fill="${l.color}"/>
+  <circle cx="${lx + 4}" cy="91" r="3.5" fill="${shade(i)}"/>
   <text x="${lx + 14}" y="96" font-size="13">${esc(l.name)}</text>
   <text class="mono" x="${lx + 14}" y="114" font-size="11">${pct}</text>
 </g>`;
@@ -435,7 +454,7 @@ ${bar}
 ${legend}`;
   const css = `.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s ${EASE_CSS} both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}`;
-  return svg(840, 124, `Languages: ${list.map((l) => `${l.name} ${((l.size / total) * 100).toFixed(1)}%`).join(", ")}`, t, css, body);
+  return svg(840, 124, `Languages: ${list.map((l) => `${l.name} ${((l.size / total) * 100).toFixed(1)}%`).join(", ")}`, t, css, body, acc);
 }
 
 // ── Write ─────────────────────────────────────────────────────────────────────────
