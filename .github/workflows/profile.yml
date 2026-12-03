@@ -29,6 +29,8 @@ jobs:
       - name: Draw
         run: node scripts/build.mjs
         env:
+          # PROFILE_TOKEN, when set, also counts private work; GITHUB_TOKEN sees public activity only.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
