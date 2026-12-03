@@ -7,87 +7,73 @@
 [![GitHub](https://img.shields.io/badge/-GitHub-20232a?style=for-the-badge&logo=github&logoColor=61dafb)](https://github.com/manju1807)
 [![Email](https://img.shields.io/badge/-Email-20232a?style=for-the-badge&logo=gmail&logoColor=61dafb)](mailto:rmanjunath18@outlook.com)
 
-### Full Stack Developer | Frontend Specialist | UI/UX Enthusiast
+### SDE II at NeevCloud · Frontend and Full-Stack Engineer · Bengaluru
 
 </div>
 
 ## 👨‍💻 About Me
 
-Hey there! 👋 I'm a Software Developer Engineer who's deeply passionate about crafting seamless and scalable web applications. ✨
-While I've built strong backend expertise with Node.js 🔧, Express 🚂, and Next.js ⚡ (all in TypeScript), my true love lies in frontend development using React.js ⚛️, Next.js, and Vue.js 💚 (all powered by TypeScript).
-I'm absolutely in love with TypeScript 📘 and JavaScript 💛, and I'm constantly exploring innovative ways to enhance user experiences. As a UI/UX enthusiast 🎨, I thrive on designing intuitive, responsive interfaces. I leverage modern tools like Tailwind CSS 🌊 and ShadCN UI 🎯 to craft beautiful and high-performance designs.
-With nearly 2+ years of experience through internships and freelancing, I've specialized in building:
+I'm a software engineer who builds fast, accessible web apps across the whole stack: React and Next.js on the front, Node.js and PostgreSQL behind it, all in TypeScript.
 
-- Scalable frontend solutions for SaaS platforms 🚀
-- Sleek, interactive dashboards 📊
-- Data-driven applications 📈
-- Modern landing pages 🎯
+At [NeevCloud](https://neevcloud.com), an AI and GPU cloud, I built the company's billing and operations platform from scratch, with no spec, and I own it end to end. I care most about the parts users never notice when they're done right: pages that don't fall over, queries that don't time out, and loading states that don't jump.
 
-All while ensuring smooth integration with robust backend systems! 🔄
-Let's collaborate to create modern, user-friendly applications that truly stand out in today's digital landscape! 🌟
-Ready to build something amazing together? 🚀💻✨
+### 🎯 Focus
+- Next.js and React apps that stay fast and accessible as they grow
+- Node.js and PostgreSQL backends: query tuning, migrations, auth and rate limiting
+- Resilient data loading: polling, retries, skeletons and graceful failure
+- Testing and CI that catch regressions before review does
 
-### 🎯 Professional Focus
-- Frontend Development with Next.js, React, Vue.js and TypeScript
-- Full-stack application architecture and development
-- Performance optimization and responsive design
-- UI/UX design and implementation
+## 💼 Experience
 
-### 💼 Current Endeavors
-- Building scalable SaaS platforms and enterprise solutions
-- Exploring microservices architecture with Docker and Kubernetes
-- Implementing advanced state management patterns
-- Optimizing web performance and SEO
+**Software Development Engineer II** · [NeevCloud](https://neevcloud.com) · *Nov 2025 – Present*
+- Built and own the billing and operations platform: 15+ databases, 50+ tables, 118 REST endpoints, 220+ of ~240 PRs
+- Cut the user-metrics query from 10.2s to 0.4s, and ended out-of-memory crashes by moving row folding into PostgreSQL
+- Closed a critical authentication bypass; added rate limits, request caps and statement timeouts
+- Co-lead of the [Python SDK](https://github.com/NeevCloudAI), with features ported to the JS/TS SDK
 
-### 🌟 Career Highlights
+**Systems Engineer (Frontend)** · Infosys BPM · *Feb 2025 – Nov 2025*
+- Led a team of 3 on a drag-and-drop workflow builder (React Flow); Lighthouse up 18%, runtime errors down 40%
+- Built a WCAG AA component library (shadcn/ui, Tailwind) that lifted team velocity 25%
 
-- Completed an intensive freelance project for US-based client in just 80 hours—powered by passion, skill, and only 3 hours of sleep a day
-- Led development of IoT-based dashboard managing data from 150+ devices with 30% efficiency improvement through enhanced state management
-- Developed responsive frontend for Go Track vehicle tracking tool, implementing real-time Google Maps API features for tracking 150+ vehicles
-- Implemented complete containerized architecture with Kubernetes orchestration on AWS infrastructure within 3 days
-- Successfully built and deployed multiple SaaS platforms and data intensive web applications using Next.js, TypeScript, and MERN stack, demonstrating full-stack expertise
+**SDE Intern** · Webknot Technologies · *Jun 2024 – Sep 2024*
+- Led a team of 5 rebuilding Printvenue's store in Next.js; Lighthouse up 20%, cart completion up 15%
+
+**Full Stack Developer Intern** · Starwatch Technologies · *Feb 2024 – Apr 2024*
+- Cut page load 84% (13.4s to 2.1s) for a live tracking app with 150+ vehicles, by moving filtering to FastAPI
+
+**Freelance** · *Jul 2022 – Feb 2025*
+- A live IoT water-level dashboard (MERN) and a weather app shipped to AWS EKS with Docker, Kubernetes and Terraform
 
 ## 🛠️ Technology Arsenal
 
-### Core Languages & Frameworks
+### Languages & Frameworks
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/-Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/-React.js-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Vue.js](https://img.shields.io/badge/-Vue.js-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)
 
-### Frontend Expertise
-#### UI Frameworks & Design
+### Frontend
 ![TailwindCSS](https://img.shields.io/badge/-Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Material UI](https://img.shields.io/badge/-Material_UI-0081CB?style=for-the-badge&logo=material-ui&logoColor=white)
-![ShadcnUI](https://img.shields.io/badge/-ShadcnUI-000000?style=for-the-badge&logo=react&logoColor=white)
-![Figma](https://img.shields.io/badge/-Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-
-#### State Management & Data Fetching
-![Redux](https://img.shields.io/badge/-Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/-shadcn/ui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
 ![TanStack Query](https://img.shields.io/badge/-TanStack_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white)
-![Zustand](https://img.shields.io/badge/-Zustand-000000?style=for-the-badge&logo=react&logoColor=white)
-![Context API](https://img.shields.io/badge/-Context_API-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Pinia](https://img.shields.io/badge/-Pinia-FFE434?style=for-the-badge&logo=vue.js&logoColor=black)
+![Redux](https://img.shields.io/badge/-Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 
-### Backend & Database
+### Backend & Data
 ![Node.js](https://img.shields.io/badge/-Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express.js](https://img.shields.io/badge/-Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-### DevOps & Cloud Infrastructure
-![AWS](https://img.shields.io/badge/-AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
+### Testing & DevOps
+![Vitest](https://img.shields.io/badge/-Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Terraform](https://img.shields.io/badge/-Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
-
-### Development & Testing Tools
-![Git](https://img.shields.io/badge/-Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Axios](https://img.shields.io/badge/-Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
-![Postman](https://img.shields.io/badge/-Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Vitest](https://img.shields.io/badge/-Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![AWS](https://img.shields.io/badge/-AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
 
 ## 📊 GitHub Analytics
 
@@ -100,22 +86,16 @@ Ready to build something amazing together? 🚀💻✨
 </div>
 
 ## 🎓 Education
-- **B.E. in Computer Science Engineering** - KS Institute of Technology (2020-2024)
-  - CGPA: 7.88/10
-  - Developers Core Committee Member & NSS Student Volunteer
+- **B.E. in Computer Science and Engineering** · KS Institute of Technology · *2020 – 2024* · CGPA 7.88/10
 
-## 🏆 Certifications & Achievements
+## 🏆 Certifications
 - Microsoft Learn Student Ambassador
-- Frontend Developer (React) Certification
-- React (Basic) Certificate
-- JavaScript Programming Essentials
-- HTML and CSS in-depth
+- Frontend Developer (React) · React (Basic) · JavaScript Programming Essentials
 
 ## 🎯 Quick Facts
-- 🎮 Not a coffee addict - breaking the developer stereotype!
+- 🎮 Not a coffee addict, breaking the developer stereotype
 - 🎬 Marvel Cinematic Universe enthusiast
 - 💻 TypeScript advocate, converted from JavaScript
-- 🚀 Passionate about optimizing web performance
 
 ---
 
