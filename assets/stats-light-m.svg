@@ -22,7 +22,7 @@ path,ellipse{fill:#ffffff;stroke-width:1;vector-effect:non-scaling-stroke;stroke
 </style>
 
 <text class="mono" x="0" y="20" font-size="11">GITHUB</text>
-<text class="mono" x="340" y="20" font-size="11" text-anchor="end">UPDATED 7 DEC 2026</text>
+<text class="mono" x="340" y="20" font-size="11" text-anchor="end">UPDATED 8 DEC 2026</text>
 <path class="rule" d="M0 34H340"/>
 <g class="up" style="animation-delay:0.1s">
   <path class="acc nf" d="M0 52H16" style="stroke-width:2"/>
